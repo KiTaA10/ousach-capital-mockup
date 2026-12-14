@@ -1,10 +1,12 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#site-nav');
 const mobile = window.matchMedia('(max-width: 720px)');
+const atlasDropdown = navigation.querySelector('.nav-dropdown');
 
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   navigation.hidden = mobile.matches && !open;
+  if (!open) atlasDropdown.open = false;
 }
 
 function resetMenu() {
@@ -24,17 +26,34 @@ menuButton.addEventListener('click', () => {
 
 navigation.addEventListener('click', (event) => {
   const link = event.target.closest('a');
-  if (!mobile.matches || !link) return;
+  if (!link) return;
 
-  const destination = document.getElementById(link.hash.slice(1));
-  if (destination) {
+  const destination = link.pathname === window.location.pathname && link.hash
+    ? document.getElementById(link.hash.slice(1))
+    : null;
+  if (mobile.matches && destination) {
     destination.tabIndex = -1;
     destination.focus({ preventScroll: true });
   }
-  setMenu(false);
+  if (mobile.matches) setMenu(false);
+  else atlasDropdown.open = false;
+});
+
+document.addEventListener('click', (event) => {
+  if (!atlasDropdown.contains(event.target)) atlasDropdown.open = false;
+});
+
+navigation.addEventListener('focusout', (event) => {
+  // Transient focus loss can happen before a pointer click activates its link.
+  if (event.relatedTarget && !atlasDropdown.contains(event.relatedTarget)) atlasDropdown.open = false;
 });
 
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && atlasDropdown.open) {
+    atlasDropdown.open = false;
+    atlasDropdown.querySelector('summary').focus();
+    return;
+  }
   if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
     setMenu(false);
     menuButton.focus();

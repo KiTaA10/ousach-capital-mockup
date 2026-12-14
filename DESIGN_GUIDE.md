@@ -1,6 +1,6 @@
-# Ousach Capital design guide
+# AUG Ventures design guide
 
-This guide governs additions to the site. Use `css/site.css` as the implementation reference. When an approved visual change introduces a reusable pattern, update the stylesheet and this guide together.
+This guide governs additions to the site. Use `css/site.css` as the implementation reference and `css/theme.css` for the shared content width, gutters and hero background. When an approved visual change introduces a reusable pattern, update the stylesheet and this guide together.
 
 ## Visual direction
 
@@ -35,7 +35,7 @@ Use locally hosted Poppins in normal style, weights 400, 500, 600 and 700. Arial
 | Row heading | 1.12–1.36rem, weight 600. iGaming uses 1.9–2.75rem |
 | Row copy | .9rem in muted slate |
 | Eyebrow | .67rem, 600, uppercase and .16em tracking, with a 1.8rem × 2px gold rule. Use the existing 01–04 numbers for the four principal sections |
-| Wordmark | “Ousach.” at weight 700 with tight tracking. Set “Capital” underneath in small, widely spaced capitals |
+| Wordmark | “AUG.” and “Ventures” on one unbroken, baseline-aligned line with a .22em gap and tight −.055em tracking. Use 700 for “AUG.” and 600 for title-case “Ventures”, both at 2–2.5rem in the header and 1.75–2.25rem in the footer. Retain the gold dot |
 
 ## Layout and hierarchy
 
@@ -43,7 +43,7 @@ Use locally hosted Poppins in normal style, weights 400, 500, 600 and 700. Arial
 - On desktop, divide the hero into equal columns. Place the headline, lead and single primary button on the left and the sphere on the right. Follow with the three-column mandate strip.
 - Use the shared 0.9:1.1 section grid for Focus, Approach and People. Put the title and lead in the narrower left column and the content rows on the right. Use the full-width pale blue surface on Approach, with white surrounding Focus and People.
 - Give iGaming the gold divider, “Core focus” label, larger heading and supporting copy. Group Defence & dual-use technology, Education technology and Healthcare technology under “Other areas.” Keep those rows to an icon and title.
-- Keep the final **04 How to connect** section centred, with an outer width capped at 46rem and body copy capped at 36rem. The heading is “Introductions welcome.” The top navigation contains Focus, Approach and People.
+- Keep the final **04 How to connect** section centred, with an outer width capped at 46rem and body copy capped at 36rem. The heading is “Introductions welcome.” The top navigation contains Focus, Approach, People and an **iGaming Atlas** dropdown, in that order. Its **Inside an Operator** and **Universe** links open separate pages rather than homepage sections.
 - At 900px, the hero headline scales down and the fixed hero minimum height gives way to content. At 720px and below, centre and stack the hero, switch the mandate strip to two columns and stack the main section grids. CSS and the mobile menu script share the 720px breakpoint.
 
 ## Artwork and portraits
@@ -64,6 +64,10 @@ The team uses **AO** and **KT** placeholders. Each frame is circular, 6.25–8re
 - Use the dark `.button` pill for the hero CTA, with a gold arrow and slate hover fill. Use underlining on navigation and profile links for hover feedback.
 - Retain the skip link, landmark elements, heading order and visible 3px slate focus outlines. Use empty alt text on decorative artwork alongside its text label.
 - On mobile, the menu exposes its state through `aria-expanded`. Selecting a section moves keyboard focus to that section. Escape closes the menu and returns focus to its button. The navigation stays available when JavaScript is disabled.
+- Use a native disclosure for the Atlas dropdown so it works without JavaScript. Escape closes the dropdown before the mobile menu; clicking outside or moving focus to an outside element also closes it. Transient focus loss without a new focus target must not dismiss the dropdown before a pointer click activates its link. Keep the same navigation on both Atlas pages and mark the current page with `aria-current="page"`.
+- Inside an Operator uses the same edge-to-edge background as the homepage hero, without the sphere. The embedded Atlas has no duplicate masthead and a transparent background; its `.wrap` uses the shared width and gutter tokens so its text aligns with the header and footer. Resize the same-origin iframe to its content rather than introducing a second page scrollbar. Preserve its responsive layout and interactions, and keep its styles and document-wide handlers isolated. Universe uses the shared typography and pale blue surface while its content is coming soon.
+- Inside an Operator uses an **EXPLORE** dropdown instead of a permanent department sidebar. Retain all ten local department icons, one expanded department at a time, and the current department/subview breadcrumb. Close the chooser after selection and return focus to EXPLORE; support native disclosure keyboard behaviour, Escape, outside clicks and focus moving outside without dismissing it on transient focus loss.
+- The Atlas is diagram-only. At 900px and below, arrange model nodes vertically with auto-height boxes and 15px labels; do not shrink desktop maps or split words to fit. Preserve every model connection. Draw adjacent forward paths between boxes and allocate side lanes for branches, joins and return paths; dashed lines indicate supporting relationships, not necessarily optional steps. Selecting a box highlights all its connections and reveals explanatory paragraphs inline, without “Receives from” or “Passes to” lists. Keep game examples accessible from the Games lobby explanation.
 - Smooth scrolling respects reduced-motion preferences. Keep any future animation subtle and provide reduced-motion behaviour.
 
 ## Review before shipping
